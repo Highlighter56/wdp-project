@@ -9,6 +9,24 @@
 // 	return await confirm.query(sql)
 // }
 
+const con = require("./db_connect.js")
+
+
+
+async function createTable() {
+	let sql = `
+		CREATE TABLE IF NOT EXISTS User (
+		UserID INT AUTO_INCREMENT PRIMARY KEY,
+		UserName VARCHAR(255) NOT NULL,
+		Email VarChar(255) NOT NULL,
+		Password VarChar(255) NOT NULL
+		);
+	`
+
+	await con.query(sql)
+}
+// This is not needed, jsut so if someone who doesnt have the database set up runs the code, it will create the tables for them
+createTable();
 
 
 // ==== Temp ====
@@ -27,8 +45,10 @@ const users = [
 	}
 ]
 
-function getAllUsers() {
-	return users;
+async function getAllUsers() {
+	let sql = "SELECT * FROM Users";
+
+	return await con.query(sql);
 }
 
 // Needed to allow other fiels to access the method
