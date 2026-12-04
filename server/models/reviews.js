@@ -24,7 +24,11 @@ createTable();
 
 
 
-// ==== Proper Function Using the Database ====
+/**
+ * READ
+ * Get All User Reviews
+ *  - gets username instead of userID
+ */
 async function getAllReviews() {
 	let sql = `
 		SELECT u.username, r.rating, r.comment 
@@ -37,27 +41,60 @@ async function getAllReviews() {
 	return await con.query(sql)
 }
 
+/**
+ * Get Review
+ */
+async function getReview(review) {
+	let sql = `
+		SELECT * FROM reviews WHERE 
+		userid=? and 
+		rating=? and
+		comment=?;
+	`
+	console.log("===")
+	console.log(review.userid)
+	console.log(review.rating)
+	console.log(review.comment)
+	console.log("===")
+	
+	let greview = await con.query(sql, [1, review.rating, review.comment]);
+	
+	console.log(greview)
+	console.log(greview[0])
 
+	return greview[0]
+}
 
-// // ==== Temp ====
-// const reviews = [
-// 	{
-// 		rating: 5,
-// 		comment: "Great Game!"
-// 	},
-// 	{
-// 		rating: 4,
-// 		comment: "So Fun!"
-// 	},
-// 	{
-// 		rating: 3,
-// 		comment: "Cool!"
-// 	}
-// ]
+/**
+ * Checks for profanity
+ */
+function isClean(review) {
+	return true;
+}
 
-// function getAllReviews() {
-// 	return reviews;
-// }
+/**
+ * CREATE
+ * Write/Leave a Review
+ */
+async function write(review) {
+	/**
+	 * Its ok if reviews are the same as other reviews, so
+	 * dont need to check for uniquness. Eventualy add check
+	 * for profanity
+	 */
+	if(!isClean(review)) 
+		throw Error("Review must use Clean Language.")
+
+	let sql = `
+		INSERT INTO reviews(userid, rating, comment) 
+		VALUES(?, ?, ?);
+	`
+	
+	await con.query(sql, [1, review.rating, review.comment])
+
+	console.log("--Inserted Review--")
+	return getReview(review)
+}
 
 // Needed to allow other fiels to access the method
-module.exports = {getAllReviews}
+module.exports = {getAllReviews, write}
