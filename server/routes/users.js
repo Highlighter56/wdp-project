@@ -4,6 +4,7 @@ const express = require('express');
 const User = require('../models/users.js');
 const router = express.Router();
 
+// --- Get All Users ---
 router.get('/getAllUsers', async (req, res) => {
 	try {
 		const users = await User.getAllUsers();
@@ -13,7 +14,7 @@ router.get('/getAllUsers', async (req, res) => {
 	}
 });
 
-// Register
+// --- Register a new user ---
 router.post('/register', async (req, res) => {
 	try {
 		const user = await User.register(req.body)
@@ -23,7 +24,7 @@ router.post('/register', async (req, res) => {
 	}
 })
 
-// Login
+// --- Login as a user ---
 router.post('/login', async (req, res) => {
 	try {
 		const user = await User.login(req.body)

@@ -26,8 +26,29 @@ createTable();
 // }
 // console.log(await userExists(cuser))
 
+async function getAllUsers() {
+	let sql = "SELECT * FROM Users";
 
-// Create/Register Function
+	return await con.query(sql);
+}
+
+// Checks if a User Exists
+async function userExists(user) {
+	let sql = `
+		SELECT * FROM users 
+		WHERE username=? OR
+		email=?;
+	`
+	
+	let cuser = await con.query(sql, [user.username, user.email]);
+
+	return cuser[0]
+}
+
+/**
+ * ---CREATE---
+ * Register a new User
+ */
 async function register(user) {
 	// Check to see if Username is Already in Use
 	let cuser = await userExists(user)
@@ -41,14 +62,8 @@ async function register(user) {
 		VALUES(?, ?, ?);
 	`
 
-	// console.log("---Right before Inserting---")
-	
 	// Inserting doesnt return anything, so we dont need await here
 	await con.query(sql, [user.username, user.email, hashedPassword])
-	
-	// console.log("User Registered")
-	// console.log(user)
-	// console.log("=============")
 	
 	/**
 	 * Reason for Calling UserExists Again:
@@ -62,61 +77,17 @@ async function register(user) {
 	return cuser
 }
 
-// Checks if a User Exists
-async function userExists(user) {
-	let sql = `
-		SELECT * FROM users 
-		WHERE username=? OR
-		email=?;
-	`
-	
-
-	let cuser = await con.query(sql, [user.username, user.email]);
-	
-	// console.log("=============")
-	// console.log("==User Exists==")
-	
-	// console.log("---cuser---")
-	// console.log(cuser)
-	// console.log("---cuser[0]---")
-	// console.log(cuser[0])
-
-	// if(cuser.length == 0) {
-	// 	console.log("False")
-	// } else {
-	// 	console.log("True")
-	// }
-	// console.log("-------------")
-
-
-	return cuser[0]
-}
-
-
 /**
+ * ---READ---
  * Login
  * This wil only work with rows that have hashed passwords becuase of bcrypt.compare 
  * If you dont remember any, register a new one and then test
  */
 async function login(user) {
 
-	// console.log("---Log In---")
-
 	let cuser = await userExists(user)
 
-	// console.log("---cuser---")
-	// console.log(cuser)
-	// if(cuser == undefined) {
-	// 	console.log("Undefined")
-	// }
-
 	if(cuser == undefined) throw Error("Username or Email not in use!")
-
-	// console.log("---Right Before Comparing Passwords---")
-	// console.log("---user---")
-	// console.log(user)
-	// console.log("---cuser---")
-	// console.log(cuser)
 
 	// *** I dont knwo why user needs password and cuser needs Password - Def fix this later ***
 	let match = await bcrypt.compare(user.password, cuser.Password)
@@ -125,12 +96,6 @@ async function login(user) {
 	if (!match) throw Error("Password incorrect!")
 
 	return cuser
-}
-
-async function getAllUsers() {
-	let sql = "SELECT * FROM Users";
-
-	return await con.query(sql);
 }
 
 // Needed to allow other fiels to access the method
