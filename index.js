@@ -18,7 +18,7 @@ const userRoutes = require("./server/routes/users");
 const reviewRoutes = require("./server/routes/reviews");
 const statRoutes = require("./server/routes/stats");
 
-// CORS middleware
+// CORS middleware 
 app.use(function(req, res, next) {
 	res.header("Access-Control-Allow-Origin", "*");
 	res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With,, Content-Type, Accept, Authorization");

@@ -9,8 +9,29 @@ router.get('/getAllUsers', async (req, res) => {
 		const users = await User.getAllUsers();
 		res.send(users);
 	} catch (err) {
-		res.status(401).send({message: error.message});
+		res.status(401).send({message: err.message});
 	}
 });
+
+// Register
+router.post('/register', async (req, res) => {
+	try {
+		const user = await User.register(req.body)
+		res.send({...user, password: undefined})
+	} catch(err) {
+		res.status(401).send({message: err.message})
+	}
+})
+
+// Login
+router.post('/login', async (req, res) => {
+	try {
+		const user = await User.login(req.body)
+		res.send({...user, password: undefined})
+	} catch(err) {
+		res.status(401).send({message: err.message})
+	}
+})
+
 
 module.exports = router;
