@@ -24,7 +24,6 @@ router.get('/getAllReviews', async (req, res) => {
 router.post('/write', async (req, res) => {
 	try {
 		const review = await Review.write(req.body)
-		// *** May want to change this so it includes the username instead of the userid
 		res.send(review)
 	} catch(err) {
 		res.status(401).send({message: err.message})

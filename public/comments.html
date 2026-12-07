@@ -23,12 +23,16 @@
 			</ul>
 		</nav>
 	</header>
-
 	<hr>
 
+
 	<main>
+
 		<h1>Reviews</h1>
 		<!--  class="grid-form" -->
+
+		<p>Leave a Review:</p>
+
 		<form id="reviewForm">
 			<!-- 1/5 Slider Rating System -->
 			<!-- <label for="ratingSlide">Rating: </label>
@@ -50,14 +54,80 @@
 			<input type="text" id="review">
 			<br>
 
+			
 			<!-- Submit -->
 			<input type="submit" value="Leave Review">
 			<!-- <br> -->
 		</form>
+		<p id="reviewMessage" role="status"></p>
+
 	</main>
 
-	<hr>
 
+	<section>
+		
+		<!-- 
+		
+		Plan:
+		 - Make a way to display Past Reviews
+			List of 2x2 grids
+				Top Left: (Rating) | Username
+				Top Right: (Edit Icon) | (Delete Button) (only visible if its your own review)
+				Bottom Row: Review
+		- Make the Delete Button Work
+		- Make the Edit Button Work 
+			- Possible open a new page to have a form the user can submit?2
+		-->
+		<p>Past Reviews:</p>
+		
+		<div id="review_list">
+
+			<div class="user_review">
+
+				<!-- Top Left -->
+				<div class="ratting_and_name">
+					<p>Rating | Name</p>
+				</div>
+
+				<!-- Top Right -->
+				<div class="edit_delete">
+					<p>Edit | Delete</p>
+				</div>
+
+				<!-- Bottom Row -->
+				<div class="review_text">
+					Lorem ipsum dolor sit amet consectetur, adipisicing elit. Consequuntur voluptatibus ea quibusdam perspiciatis maxime labore ut unde ducimus nam veritatis, eum sapiente soluta minima temporibus rem dolores explicabo nisi accusamus?
+				</div>
+
+			</div>
+			<div class="user_review">
+
+				<!-- Top Left -->
+				<div class="ratting_and_name">
+					<p>Rating | Name</p>
+				</div>
+
+				<!-- Top Right -->
+				<div class="edit_delete">
+					<button class="editReviewButton" type="button">Edit</button>
+					<p> | </p>
+					<button class="deleteReviewButton" type="button">Delete</button>
+				</div>
+
+				<!-- Bottom Row -->
+				<div class="review_text">
+					Lorem ipsum dolor sit amet consectetur, adipisicing elit. Consequuntur voluptatibus ea quibusdam perspiciatis maxime labore ut unde ducimus nam veritatis, eum sapiente soluta minima temporibus rem dolores explicabo nisi accusamus?
+				</div>
+
+			</div>
+
+		</div>
+
+	</section>
+
+
+
+	<hr>
 	<footer>
 		<p>Author: Patrick Hughes</p>
 	</footer>

@@ -1,5 +1,5 @@
 
-
+// removeCurrentUser()
 
 
 const userInfo = document.getElementById("DisplayUserInfo");
@@ -21,7 +21,7 @@ if(getCurrentUser()) {
 		<nav>
 			<!-- <h2>Nav Bar</h2> -->
 			<ul>
-				<li><a href="#index.htlm">Home</a></li>
+				<li><a href="index.html">Home</a></li>
 				<li><a href="profile.html">Profile</a></li>
 				<li><button id="logoutButton" type="button">Log Out</button></li>
 				<li><a href="comments.html">Comments</a></li>
@@ -43,7 +43,7 @@ if(getCurrentUser()) {
 		<nav>
 			<!-- <h2>Nav Bar</h2> -->
 			<ul>
-				<li><a href="index.htlm">Home</a></li>
+				<li><a href="index.html">Home</a></li>
 				<li><a href="register.html">Register</a></li>
 				<li><a href="login.html">Login</a></li>
 				<li><a href="comments.html">Comments</a></li>

@@ -1,15 +1,25 @@
 
+const con = require("./db_connect.js")
+const bcrypt = require("bcrypt")
 
-// ==== Proper Function Using the Database ====
-// async function getAllStats() {
-// 	let sql = `
-// 		SELECT * FROM Stats;
-// 	`
+async function createTable() {
+	let sql = `
+		CREATE TABLE IF NOT EXISTS stats (
+		statsID int NOT NULL AUTO_INCREMENT,
+		UserID int NOT NULL,
+		TimeSpentPlaying int DEFAULT 0,
+		levelsCompleted int DEFAULT 0,
+		deathCount int DEFAULT 0,
+		PRIMARY KEY (statsID),
+		KEY UserID (UserID),
+		CONSTRAINT stats_fk_userid
+            FOREIGN KEY (UserID) REFERENCES Users (UserID)
+    );
+	`
 
-// 	return await confirm.query(sql)
-// }
-
-
+	await con.query(sql)
+}
+createTable()
 
 // ==== Temp ====
 const stats = [

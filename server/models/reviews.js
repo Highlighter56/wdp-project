@@ -51,16 +51,23 @@ async function getReview(review) {
 		rating=? and
 		comment=?;
 	`
-	console.log("===")
-	console.log(review.UserID)
-	console.log(review.rating)
-	console.log(review.comment)
-	console.log("===")
+	// console.log("===")
+	// console.log(review.UserID)
+	// console.log(review.rating)
+	// console.log(review.comment)
+	// console.log("===")
 	
-	let greview = await con.query(sql, [1, review.rating, review.comment]);
+	let greview = await con.query(
+		sql, 
+		[
+			review.UserID, 
+			review.rating,
+			review.comment
+		]
+	);
 	
-	console.log(greview)
-	console.log(greview[0])
+	// console.log(greview)
+	// console.log(greview[0])
 
 	return greview[0]
 }
@@ -89,8 +96,15 @@ async function write(review) {
 		INSERT INTO reviews(UserID, rating, comment)
 		VALUES(?, ?, ?);
 	`
-	
-	await con.query(sql, [1, review.rating, review.comment])
+
+	await con.query(
+		sql, 
+		[
+			review.UserID, 
+			review.rating,
+			review.comment
+		]
+	)
 
 	console.log("--Inserted Review--")
 	return getReview(review)

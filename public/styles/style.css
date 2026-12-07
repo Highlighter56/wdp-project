@@ -51,6 +51,28 @@ header nav ul a:focus {
 	color: blue;
 }
 
+/* Review Page */
+#review_list .user_review {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	grid-template-rows: repeat(2, 1fr);
+	gap: 16px;
+	margin: 10px;
+	padding: 5px;
+	border: 2px solid gray;
+	border-radius: 5px;
+}
+#review_list .edit_delete {
+	text-align: right;
+}
+#review_list .edit_delete .editReviewButton, .editReviewButton{
+	display: inline-block;
+}
+#review_list .review_text {
+	grid-column: 1/-1;
+}
+
+
 /* ---Vertically Aligned Input Form Boxes--- */
 /* This class is the reason why the forms do not
 need the br element to space properly */
@@ -62,6 +84,7 @@ need the br element to space properly */
   	align-items: center; /* Vertically centers the text with the box */
 	/* margin-right: 500px; */
 }
+
 
 .grid-form .fullRow {
 	grid-column: 1 / -1;
