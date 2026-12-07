@@ -1,13 +1,15 @@
-let commentForm = document.getElementById("commentForm");
 
-commentForm.addEventListener("submit", leaveComment);
 
-function leaveComment(e) {
+let reviewForm = document.getElementById("reviewForm");
+
+reviewForm.addEventListener("submit", leaveReview);
+
+function leaveReview(e) {
 	// Prevent the page from reloading
 	e.preventDefault();
 
-	// Grab the comment text (just like before)
-	let commentText = document.getElementById("comment").value;
+	// Grab the review text (just like before)
+	let reviewText = document.getElementById("review").value;
 
 	// Find whichever radio button is currently checked
 	let selectedStar = document.querySelector('input[name="starReview"]:checked');
@@ -18,7 +20,7 @@ function leaveComment(e) {
 	// Create an object literal with the form data
 	const review = {
 		rating: rating,
-		comment: commentText
+		review: reviewText
 	};
 
 	console.log(review);

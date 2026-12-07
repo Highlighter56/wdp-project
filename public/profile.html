@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Profile</title>
+	<link rel="stylesheet" href="/public/styles/style.css">
+	<script defer type="module" src="/public/scripts/user.js"></script>
+
+</head>
+<body>
+	
+	<!-- Nav bar is being handeled in main.js -->
+	<header>
+		<nav>
+			<!-- <h2>Nav Bar</h2> -->
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="register.html">Register</a></li>
+				<li><a href="#login.html">Login</a></li>
+				<li><a href="comments.html">Comments</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<hr>
+
+	<main>
+
+		<h1>Profile</h1>
+
+		<section>
+			<hr>
+
+			<h3>Current User Info</h3>
+
+			<p id="DisplayUserInfo">
+				Current Username: No_User_Logged_In
+				<br>
+				Current Email: No_User_Logged_In
+			</p>
+
+			<hr>
+		</section>
+
+
+		<section>
+
+			<h3>Update Profile Information</h3>
+			<p>Any information you want to keep the same leave blank.</p>
+			
+			<form id="updateProfile" class="grid-form">
+				
+				<label for="currentPswd">Current Password: </label>
+				<input type="password" id="currentPswd">
+				
+				<hr>
+			<hr>
+			
+			<label for="newUsername">New Username: </label>
+			<input type="text" id="newUsername">
+			
+			<label for="newEmail">New Email: </label>
+			<input type="text" id="newEmail">
+			
+			<label for="newPassword">New Password: </label>
+			<input type="password" id="newPassword">
+			
+			<!-- Error Message -->
+			<p id="error" class="fullRow"></p>
+			
+			<input type="submit" value="Update Profile">
+			<!-- <br> -->
+		</form>
+		
+	</section>
+	<hr>
+
+	<section>
+
+		<h3>Delete Profile</h3>
+
+		<p>WARNING: There is no confirmation. If pressed, your profile will be deleted.</p>
+
+		<button id="deleteProfileButton" type="button">Delete Profile</button>
+		<p id="deleteProfileButtonError"></p>
+
+	</section>
+
+	</main>
+
+	<hr>
+
+	<footer>
+		<p>Author: Patrick Hughes</p>
+	</footer>
+
+</body>
+</html>

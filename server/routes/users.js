@@ -43,5 +43,31 @@ router.post('/login', async (req, res) => {
 	}
 })
 
+/**
+ * UPDATE
+ * Update User Information
+ */
+router.post('/profile', async (req, res) => {
+	try {
+		const user = await User.updateProfile(req.body)
+		res.send({...user, password: undefined})
+	} catch(err) {
+		res.status(401).send({message: err.message})
+	}
+})
+
+/**
+ * DELETE
+ * Delete User
+ */
+router.delete('/profile', async (req, res) => {
+	try {
+		await User.deleteProfile(req.body.UserID)
+		res.json({message: "Profile Deleted"})
+	} catch(err) {
+		res.status(401).send({message: err.message})
+	}
+})
+
 
 module.exports = router;

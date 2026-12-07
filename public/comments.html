@@ -5,7 +5,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Comments</title>
 	<link rel="stylesheet" href="/public/styles/style.css">
-	<script src="/public/scripts/comment.js" defer></script>
+	<script defer type="module" src="/public/scripts/review.js"></script>
+	<script defer type="module" src="/public/scripts/user.js"></script>
+
 
 </head>
 <body>
@@ -25,9 +27,9 @@
 	<hr>
 
 	<main>
-		<h1>Comments</h1>
+		<h1>Reviews</h1>
 		<!--  class="grid-form" -->
-		<form id="commentForm">
+		<form id="reviewForm">
 			<!-- 1/5 Slider Rating System -->
 			<!-- <label for="ratingSlide">Rating: </label>
 			<input type="range" min="1" max="5" step="1" id="ratingSlide">
@@ -44,12 +46,12 @@
 			</fieldset>
 
 			<!-- Leave a Comment -->
-			<label for="comment">Comment: </label>
-			<input type="text" id="comment">
+			<label for="review">Review: </label>
+			<input type="text" id="review">
 			<br>
 
 			<!-- Submit -->
-			<input type="submit" value="Leave Comment">
+			<input type="submit" value="Leave Review">
 			<!-- <br> -->
 		</form>
 	</main>

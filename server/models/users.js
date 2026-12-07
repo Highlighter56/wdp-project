@@ -98,5 +98,38 @@ async function login(user) {
 	return cuser
 }
 
+
+
+/**
+ * UPDATE
+ * Update User Information
+ */
+async function updateProfile(user) {
+
+}
+
+
+
+/**
+ * DELETE
+ * Delete User
+ */
+async function deleteProfile(userID) {
+
+	// const id = Number(userID)
+
+	let sql1 = "delete from stats where userid=?;"
+	let sql2 = "delete from reviews where userid=?;"
+	let sql3 = "delete from users where userid=?;"
+
+	await con.query(sql1, [userID])
+	await con.query(sql2, [userID])
+	await con.query(sql3, [userID])
+
+	console.log("User Deleted")
+
+}
+
+
 // Needed to allow other fiels to access the method
-module.exports = {getAllUsers, register, login}
+module.exports = {getAllUsers, register, login, updateProfile, deleteProfile}
