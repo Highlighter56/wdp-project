@@ -62,7 +62,7 @@ router.post('/profile', async (req, res) => {
  */
 router.delete('/profile', async (req, res) => {
 	try {
-		await User.deleteProfile(req.body.UserID)
+		await User.deleteProfile(req.body.userID)
 		res.json({message: "Profile Deleted"})
 	} catch(err) {
 		res.status(401).send({message: err.message})

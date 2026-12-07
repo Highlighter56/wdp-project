@@ -116,15 +116,16 @@ async function updateProfile(user) {
  */
 async function deleteProfile(userID) {
 
-	// const id = Number(userID)
+	const id = Number(userID)
+
 
 	let sql1 = "delete from stats where userid=?;"
 	let sql2 = "delete from reviews where userid=?;"
 	let sql3 = "delete from users where userid=?;"
 
-	await con.query(sql1, [userID])
-	await con.query(sql2, [userID])
-	await con.query(sql3, [userID])
+	await con.query(sql1, [id])
+	await con.query(sql2, [id])
+	await con.query(sql3, [id])
 
 	console.log("User Deleted")
 

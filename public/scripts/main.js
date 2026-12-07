@@ -1,13 +1,5 @@
 
 
-const deleteProfileButton = document.getElementById("deleteProfileButton");
-if(deleteProfileButton) {
-	deleteProfileButton.addEventListener("click", () => {
-		console.log("User Deleted")
-		deleteProfile();
-		window.location.href = "index.html"
-	})
-}
 
 
 const userInfo = document.getElementById("DisplayUserInfo");
