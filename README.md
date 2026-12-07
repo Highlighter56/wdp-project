@@ -49,3 +49,19 @@ For this assignment, I used MySQL as the relational database system. The tables 
 
 ![SQL Statement](/public/images/create_tables.png)
 
+## Project Setup and Execution
+If you want to run this project locally, follow these instructions:
+Note, this guide assumes you have all the nessicary installations.
+1. Clone the Repo
+2. Create a new Database through MySQL or something equivilant
+3. Create your .env file. This can be based on the .env.example file
+4. Start the Backend: Run the terminal command: `npm run dev`
+5. Start the Frontend: Use an extention similar to Live Server
+6. Explore the website!
+
+## Future Work and Enhancements
+Areas for future development:
+* Create a web based video game
+* Store stats from the game on the database
+* Update the visuals of the site
+* Publish the site so everyone can access it
