@@ -6,7 +6,7 @@ const router = express.Router();
 /**
  * READ
  * Get All Reviews
- * select u.username, r.rating, r.comment from users as u join reviews as r on u.userid = r.userid;
+ * select u.UserName, r.rating, r.comment from Users as u join reviews as r on u.UserID = r.UserID;
  */
 router.get('/getAllReviews', async (req, res) => {
 	try {

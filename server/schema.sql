@@ -7,7 +7,7 @@ CREATE DATABASE IF NOT EXISTS wdp_final_project;
 use wdp_final_project;
 
 -- %%
-create table if not exists USERS (
+create table if not exists Users (
 	UserID INT AUTO_INCREMENT PRIMARY KEY,
 	UserName VARCHAR(255) NOT NULL,
 	Email VarChar(255) NOT NULL,
@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS reviews (
     comment VARCHAR(511),
 
     FOREIGN KEY (UserID)
-        REFERENCES USERS(UserID)
+        REFERENCES Users(UserID)
 );
 
 create table if not exists stats (
@@ -32,14 +32,14 @@ create table if not exists stats (
 	deathCount int default 0,
 
 	FOREIGN KEY (UserID)
-        REFERENCES USERS(UserID)
+        REFERENCES Users(UserID)
 );
 
 -- %%
 DELIMITER //
 
 CREATE TRIGGER after_user_insert
-AFTER INSERT ON USERS
+AFTER INSERT ON Users
 FOR EACH ROW
 BEGIN
     INSERT INTO stats (UserID)
@@ -49,7 +49,7 @@ END //
 DELIMITER ;
 
 -- %%
-insert into users 
+insert into Users 
 	(UserName, Email, Password)
 values
 	('Bob', 'test@gmail.com', '12345'),
@@ -68,7 +68,7 @@ values
 show tables;
 
 -- %%
-describe users;
+describe Users;
 
 -- %%
-show create table users;
+show create table Users;

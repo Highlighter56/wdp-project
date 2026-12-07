@@ -11,7 +11,7 @@ const router = express.Router();
 router.get('/getAllUsers', async (req, res) => {
 	try {
 		const users = await User.getAllUsers();
-		res.send(users);
+		res.json(users.map(({ Password, ...safeUser }) => safeUser));
 	} catch (err) {
 		res.status(401).send({message: err.message});
 	}
@@ -24,7 +24,8 @@ router.get('/getAllUsers', async (req, res) => {
 router.post('/register', async (req, res) => {
 	try {
 		const user = await User.register(req.body)
-		res.send({...user, password: undefined})
+		const { Password, ...safeUser } = user
+		res.json(safeUser)
 	} catch(err) {
 		res.status(401).send({message: err.message})
 	}
@@ -37,7 +38,8 @@ router.post('/register', async (req, res) => {
 router.post('/login', async (req, res) => {
 	try {
 		const user = await User.login(req.body)
-		res.send({...user, password: undefined})
+		const { Password, ...safeUser } = user
+		res.json(safeUser)
 	} catch(err) {
 		res.status(401).send({message: err.message})
 	}
@@ -49,8 +51,13 @@ router.post('/login', async (req, res) => {
  */
 router.post('/profile', async (req, res) => {
 	try {
-		const user = await User.updateProfile(req.body)
-		res.send({...user, password: undefined})
+		const user = await User.updateProfile(
+			req.body.UserID,
+			req.body.CurrentPassword,
+			req.body.UpdatedUser
+		)
+		const { Password, ...safeUser } = user
+		res.json(safeUser)
 	} catch(err) {
 		res.status(401).send({message: err.message})
 	}
@@ -62,7 +69,7 @@ router.post('/profile', async (req, res) => {
  */
 router.delete('/profile', async (req, res) => {
 	try {
-		await User.deleteProfile(req.body.userID)
+		await User.deleteProfile(req.body.UserID)
 		res.json({message: "Profile Deleted"})
 	} catch(err) {
 		res.status(401).send({message: err.message})

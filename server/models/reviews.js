@@ -13,7 +13,7 @@ async function createTable() {
 		comment varchar(511) DEFAULT NULL,
 		PRIMARY KEY (ReviewID),
 		KEY UserID (UserID),
-		CONSTRAINT fk_reviews_userid FOREIGN KEY (UserID) REFERENCES users (UserID),
+		CONSTRAINT fk_reviews_userid FOREIGN KEY (UserID) REFERENCES Users (UserID),
 		CONSTRAINT reviews_rating_enum CHECK ((rating between 1 and 5))
 		)
 	`
@@ -31,9 +31,9 @@ createTable();
  */
 async function getAllReviews() {
 	let sql = `
-		SELECT u.username, r.rating, r.comment 
-		FROM users AS u JOIN reviews AS r 
-		ON u.userid = r.userid;
+		SELECT u.UserName, r.rating, r.comment
+		FROM Users AS u JOIN reviews AS r
+		ON u.UserID = r.UserID;
 	`
 
 	// let sql= `select * from reviews;`
@@ -47,12 +47,12 @@ async function getAllReviews() {
 async function getReview(review) {
 	let sql = `
 		SELECT * FROM reviews WHERE 
-		userid=? and 
+		UserID=? and
 		rating=? and
 		comment=?;
 	`
 	console.log("===")
-	console.log(review.userid)
+	console.log(review.UserID)
 	console.log(review.rating)
 	console.log(review.comment)
 	console.log("===")
@@ -86,7 +86,7 @@ async function write(review) {
 		throw Error("Review must use Clean Language.")
 
 	let sql = `
-		INSERT INTO reviews(userid, rating, comment) 
+		INSERT INTO reviews(UserID, rating, comment)
 		VALUES(?, ?, ?);
 	`
 	
