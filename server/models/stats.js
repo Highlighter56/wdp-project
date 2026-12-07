@@ -13,7 +13,7 @@ async function createTable() {
 		PRIMARY KEY (statsID),
 		KEY UserID (UserID),
 		CONSTRAINT stats_fk_userid
-            FOREIGN KEY (UserID) REFERENCES Users (UserID)
+		FOREIGN KEY (UserID) REFERENCES Users (UserID)
     );
 	`
 

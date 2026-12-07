@@ -68,13 +68,17 @@ if(logoutButton) {
 // === User Related Methods to Export ===
 // fetchData
 async function fetchData(route = '', data = {}, methodType) {
-	const response = await fetch(`http://localhost:3000${route}`, {
+	const options = {
 		method: methodType, // *POST, PUT, DELETE, ect...
-		headers: {
-			'Content-Type': 'application/json'
-		},
-		body: JSON.stringify(data)
-	});
+		headers: {}
+	}
+
+	if (methodType !== "GET" && methodType !== "HEAD") {
+		options.headers['Content-Type'] = 'application/json'
+		options.body = JSON.stringify(data)
+	}
+
+	const response = await fetch(`http://localhost:3000${route}`, options);
 	if(response.ok) {
 		return await response.json();
 	} else {

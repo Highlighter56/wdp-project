@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Edit Review</title>
+	<link rel="stylesheet" href="/public/styles/style.css">
+	<script defer type="module" src="/public/scripts/review.js"></script>
+</head>
+<body>
+	<header>
+		<nav>
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="comments.html">Reviews</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<hr>
+
+	<main>
+		<h1>Edit Review</h1>
+		<p id="editReviewCurrent" role="status">Loading review...</p>
+
+		<form id="editReviewForm">
+			<fieldset>
+				<legend>Choose a new rating (leave blank to keep the current rating)</legend>
+				<label><input type="radio" name="editStarReview" value="1"> 1</label>
+				<label><input type="radio" name="editStarReview" value="2"> 2</label>
+				<label><input type="radio" name="editStarReview" value="3"> 3</label>
+				<label><input type="radio" name="editStarReview" value="4"> 4</label>
+				<label><input type="radio" name="editStarReview" value="5"> 5</label>
+			</fieldset>
+
+			<label for="editReviewComment">New review text (leave blank to keep the current text):</label>
+			<textarea id="editReviewComment" maxlength="511" rows="5"></textarea>
+
+			<button type="submit">Save Changes</button>
+		</form>
+
+		<p id="editReviewMessage" role="status"></p>
+	</main>
+</body>
+</html>

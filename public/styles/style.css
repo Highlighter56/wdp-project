@@ -70,6 +70,9 @@ header nav ul a:focus {
 }
 #review_list .review_text {
 	grid-column: 1/-1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
 }
 
 

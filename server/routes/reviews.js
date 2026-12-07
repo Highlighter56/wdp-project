@@ -24,12 +24,43 @@ router.get('/getAllReviews', async (req, res) => {
 router.post('/write', async (req, res) => {
 	try {
 		const review = await Review.write(req.body)
-		res.send(review)
+		res.status(201).json(review)
 	} catch(err) {
-		res.status(401).send({message: err.message})
+		res.status(400).json({message: err.message})
 	}
 })
 
+router.get('/:ReviewID', async (req, res) => {
+	try {
+		const review = await Review.getReviewByID(req.params.ReviewID)
+		if (!review) {
+			return res.status(404).json({message: "Review not found."})
+		}
+		res.json(review)
+	} catch(err) {
+		res.status(400).json({message: err.message})
+	}
+})
+
+router.put('/:ReviewID', async (req, res) => {
+	try {
+		const review = await Review.updateReview(req.params.ReviewID, req.body)
+		res.json(review)
+	} catch(err) {
+		const status = err.message === "Review not found." ? 404 :
+			err.message === "You can only edit your own reviews." ? 403 : 400
+		res.status(status).json({message: err.message})
+	}
+})
+
+router.delete('/:ReviewID', async (req, res) => {
+	try {
+		await Review.deleteReview(req.params.ReviewID, req.body.UserID)
+		res.json({message: "Review deleted."})
+	} catch(err) {
+		res.status(400).json({message: err.message})
+	}
+})
 
 
 module.exports = router;
